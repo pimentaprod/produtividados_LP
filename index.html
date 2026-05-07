@@ -307,14 +307,24 @@
       padding: 120px 0 80px;
     }
 
-    /* Sine wave canvas */
-    #wave-canvas {
+    /* Background video */
+    .hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      object-fit: cover;
       z-index: 0;
+    }
+
+    /* Dark overlay over video */
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 24, 52, 0.45);
+      z-index: 1;
+      pointer-events: none;
     }
 
     /* Glow orb */
@@ -327,11 +337,12 @@
       height: 600px;
       background: radial-gradient(circle, rgba(4, 149, 240, .18) 0%, transparent 70%);
       pointer-events: none;
+      z-index: 2;
     }
 
     .hero-inner {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       display: grid;
       grid-template-columns: 1fr 420px;
       gap: 48px;
@@ -341,7 +352,7 @@
 
     .hero-content {
       position: relative;
-      z-index: 1;
+      z-index: 3;
     }
 
     .hero-badge {
@@ -1511,8 +1522,13 @@
           <li><a href="#blog" class="nav-link">Blog</a></li>
           <li><a href="#formulario-contato" class="nav-link">Contato</a></li>
         </ul>
-        <a href="https://wa.me/5587981425843" target="_blank" rel="noopener" class="btn btn-primary nav-cta" style="background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.35);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <a href="https://wa.me/5587981425843" target="_blank" rel="noopener" class="btn btn-primary nav-cta"
+          style="background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.35);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+            aria-hidden="true">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
           Fale Conosco
         </a>
       </div>
@@ -1525,7 +1541,9 @@
 
   <!-- ══ HERO ══ -->
   <section id="inicio">
-    <canvas id="wave-canvas" aria-hidden="true"></canvas>
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="bg%20hero3.mp4" type="video/mp4">
+    </video>
     <div class="container">
       <div class="hero-inner">
         <div class="hero-content fade-in">
@@ -1540,6 +1558,10 @@
           <p class="hero-subtitle">
             Criamos soluções para aumentar a produtividade do seu negócio, transformando dados em resultados.
           </p>
+
+          <div class="hero-actions">
+            <a href="#formulario-contato" class="btn btn-outline">Fale com um especialista</a>
+          </div>
 
           <div class="hero-stats">
             <div class="hero-stat">
@@ -1577,7 +1599,8 @@
           </p>
           <p style="text-align:justify">
             Pensando em atender as necessidades deste público surgiu a ProdutiviDados. Com o objetivo de aumentar a
-            produtividade destas organizações, trazemos soluções personalizadas organizam dados, aceleram processos e aumentam a
+            produtividade destas organizações, trazemos soluções personalizadas organizam dados, aceleram processos e
+            aumentam a
             produtividade.
           </p>
           <p style="text-align:justify">
@@ -1623,7 +1646,8 @@
           </div>
           <div class="servico-body">
             <p>
-              <strong>Desenvolvemos sistemas personalizados</strong> para organizar e centralizar as operações do seu negócio em uma única
+              <strong>Desenvolvemos sistemas personalizados</strong> para organizar e centralizar as operações do seu
+              negócio em uma única
               plataforma acessível e fácil de usar. Com IA integrada, seu sistema aprende com os dados da empresa e
               oferece sugestões inteligentes em tempo real.
             </p>
@@ -1654,7 +1678,8 @@
           </div>
           <div class="servico-body">
             <p>
-              <strong>Criamos páginas de alta conversão</strong> focadas em capturar leads e apresentar sua solução de forma clara e
+              <strong>Criamos páginas de alta conversão</strong> focadas em capturar leads e apresentar sua solução de
+              forma clara e
               persuasiva — com design profissional, carregamento rápido e integração com suas ferramentas de marketing.
             </p>
           </div>
@@ -1684,7 +1709,8 @@
           <div class="servico-body">
             <p>
               Muitos processos repetitivos drenam tempo e impedem que novos projetos sejam levados adiante. Na
-              ProdutiviDados nós <strong>reduzimos horas de trabalho a poucos ou mesmo nenhum clique</strong>! Agentes de IA podem tomar
+              ProdutiviDados nós <strong>reduzimos horas de trabalho a poucos ou mesmo nenhum clique</strong>! Agentes
+              de IA podem tomar
               decisões, interpretar documentos e acionar sistemas sem intervenção humana.
             </p>
           </div>
@@ -1716,7 +1742,8 @@
           <div class="servico-body">
             <p>
               O que não se mede, não se gerencia. Alinhamos junto à gestão da empresa quais os indicadores-chave a
-              monitorar e <strong>desenvolvemos dashboards que serão o braço direito nas principais tomadas de decisão</strong>. Com IA
+              monitorar e <strong>desenvolvemos dashboards que serão o braço direito nas principais tomadas de
+                decisão</strong>. Com IA
               embarcada, os dashboards não apenas mostram o que aconteceu — eles antecipam tendências e alertam sobre
               desvios automaticamente.
             </p>
@@ -1737,6 +1764,10 @@
             <span class="tech-badge">SQL</span>
             <span class="tech-badge">IA Preditiva</span>
           </div>
+
+          <a href="orcamento.html" class="btn btn-primary" style="margin-top:20px;font-size:.875rem;padding:11px 22px;">
+            Simular orçamento →
+          </a>
         </div>
 
       </div>
@@ -1751,7 +1782,8 @@
           <span class="section-tag">Adaptado ao Seu Tamanho</span>
           <h2 class="section-title">Mas eu sou <span>pequeno.</span><br />Esse trabalho é para mim?</h2>
           <p style="text-align:justify">
-            Sim! Mesmo pequenos e médios negócios podem — e devem — usufruir sistemas de gestão, implementar automação de processos e análisar dados coorporativos.
+            Sim! Mesmo pequenos e médios negócios podem — e devem — usufruir sistemas de gestão, implementar automação
+            de processos e análisar dados coorporativos.
           </p>
           <p style="text-align:justify">
             A ProdutiviDados surgiu exatamente com este objetivo: auxiliar a você, que faz parte de uma pequena ou média
@@ -1870,7 +1902,8 @@
       <div class="blog-grid">
 
         <article class="blog-card fade-in">
-          <div class="blog-card-thumb"><img src="Imagens/sindico.png" alt="Automação em Condomínios" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="blog-card-thumb"><img src="Imagens/sindico.png" alt="Automação em Condomínios"
+              style="width:100%;height:100%;object-fit:cover;"></div>
           <div class="blog-card-body">
             <p class="blog-date">11 de agosto de 2025</p>
             <h3>Automação em Condomínios: Transformando o Sonho de Todo Síndico em Realidade</h3>
@@ -1881,7 +1914,8 @@
         </article>
 
         <article class="blog-card fade-in">
-          <div class="blog-card-thumb"><img src="Imagens/tarefas repetitivas.png" alt="7 Sinais Para Automatizar" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="blog-card-thumb"><img src="Imagens/tarefas repetitivas.png" alt="7 Sinais Para Automatizar"
+              style="width:100%;height:100%;object-fit:cover;"></div>
           <div class="blog-card-body">
             <p class="blog-date">21 de julho de 2025</p>
             <h3>7 Sinais de Que Sua Empresa Está Pronta Para Automatizar Tarefas Repetitivas</h3>
@@ -1892,7 +1926,8 @@
         </article>
 
         <article class="blog-card fade-in">
-          <div class="blog-card-thumb"><img src="Imagens/BI e Automação.png" alt="BI e Automação para Pequenos Negócios" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div class="blog-card-thumb"><img src="Imagens/BI e Automação.png" alt="BI e Automação para Pequenos Negócios"
+              style="width:100%;height:100%;object-fit:cover;"></div>
           <div class="blog-card-body">
             <p class="blog-date">26 de junho de 2025</p>
             <h3>Como Pequenos Negócios Podem Ganhar com BI e Automação</h3>
@@ -1934,7 +1969,8 @@
         <div class="contact-info fade-in">
           <span class="section-tag">Fale Conosco</span>
           <h2 class="section-title">Vamos conversar sobre o seu <span>negócio</span></h2>
-          <p>Preencha o formulário e nossa equipe entrará em contato em até 1 dia útil. Ou se preferir, fale direto pelo WhatsApp.</p>
+          <p>Preencha o formulário e nossa equipe entrará em contato em até 1 dia útil. Ou se preferir, fale direto pelo
+            WhatsApp.</p>
 
           <div class="contact-info-item">
             <div class="ci-icon">📞</div>
@@ -1962,8 +1998,13 @@
             </div>
           </div>
 
-          <a href="https://wa.me/5587981425843" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:24px;background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.35);">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a href="https://wa.me/5587981425843" target="_blank" rel="noopener" class="btn btn-primary"
+            style="margin-top:24px;background:#25D366;box-shadow:0 4px 20px rgba(37,211,102,.35);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+              aria-hidden="true">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
             Falar no WhatsApp
           </a>
         </div>
@@ -2004,7 +2045,8 @@
             </div>
             <div class="form-group">
               <label for="cf-message">Mensagem *</label>
-              <textarea id="cf-message" name="message" placeholder="Descreva como podemos ajudar..." required></textarea>
+              <textarea id="cf-message" name="message" placeholder="Descreva como podemos ajudar..."
+                required></textarea>
             </div>
             <button type="submit" class="btn btn-primary" id="cf-submit">Enviar Mensagem →</button>
           </form>
@@ -2088,54 +2130,6 @@
   <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">▲</button>
 
   <script>
-    // ── Hero wave animation ──
-    (function () {
-      const canvas = document.getElementById('wave-canvas');
-      const ctx = canvas.getContext('2d');
-      let width, height, raf;
-
-      const waves = [
-        { amplitude: 38, period: 0.0055, speed: 0.012, yFactor: 0.42, alpha: 0.18, width: 2.5 },
-        { amplitude: 28, period: 0.0072, speed: 0.018, yFactor: 0.54, alpha: 0.13, width: 2 },
-        { amplitude: 48, period: 0.0040, speed: 0.008, yFactor: 0.65, alpha: 0.10, width: 3 },
-        { amplitude: 20, period: 0.0090, speed: 0.024, yFactor: 0.76, alpha: 0.08, width: 1.5 },
-        { amplitude: 55, period: 0.0032, speed: 0.005, yFactor: 0.30, alpha: 0.07, width: 3.5 },
-      ];
-
-      let t = 0;
-
-      function resize() {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (const w of waves) {
-          ctx.beginPath();
-          const baseY = height * w.yFactor;
-          ctx.moveTo(0, baseY + Math.sin(t * w.speed) * w.amplitude);
-
-          for (let x = 1; x <= width; x += 3) {
-            const y = baseY + Math.sin(x * w.period + t * w.speed) * w.amplitude;
-            ctx.lineTo(x, y);
-          }
-
-          ctx.strokeStyle = `rgba(4,149,240,${w.alpha})`;
-          ctx.lineWidth = w.width;
-          ctx.stroke();
-        }
-
-        t += 1;
-        raf = requestAnimationFrame(draw);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-      draw();
-    })();
-
     // ── Newsletter wave animation ──
     (function () {
       const canvas = document.getElementById('newsletter-wave-canvas');
@@ -2277,7 +2271,7 @@
         + '&b_348f289dea7f005b7e8aa59c2_0f51b2d2bf='
         + '&c=' + callbackName;
 
-      window[callbackName] = function(data) {
+      window[callbackName] = function (data) {
         delete window[callbackName];
         script.remove();
         if (data.result === 'success') {

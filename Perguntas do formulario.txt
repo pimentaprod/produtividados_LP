@@ -1,0 +1,56 @@
+Identificação e contexto
+
+Qual o nome da sua empresa?
+Qual o seu segmento de atuação?
+Qual o objetivo principal do dashboard? (ex: acompanhar vendas, monitorar operações, analisar marketing, controle financeiro, outro)
+
+Armazenamento e infraestrutura
+
+Onde os dados serão armazenados? (Servidor local / Nuvem / Ainda não sei)
+Caso nuvem, já possui algum serviço contratado? (AWS, Google Cloud, Azure, outro, não)
+Existe alguma exigência de conformidade ou segurança de dados? (LGPD, dados sensíveis de saúde/financeiro, nenhuma em especial)
+
+Origem dos dados
+
+De onde vêm os dados que alimentarão o dashboard? (Planilhas Excel/Google Sheets, banco de dados próprio, sistema ERP/CRM, APIs de terceiros, sites/portais, redes sociais, outro)
+Os dados já estão organizados e padronizados ou precisam de tratamento/limpeza?
+A atualização dos dados será manual (importação periódica) ou automática (conexão em tempo real)?
+
+Escopo e complexidade visual
+
+Quantas páginas/telas o dashboard deve ter? (1–2 / 3–5 / 6–10 / mais de 10 / não sei ainda)
+Quantos gráficos ou indicadores (KPIs) você estima por página? (até 4 / 5–8 / 9–12 / mais de 12)
+Precisa de filtros interativos? (por período, região, produto, vendedor, etc.)
+Há necessidade de visualização geográfica (mapas)?
+
+Usuários e acessos
+
+Quantas pessoas terão acesso ao dashboard? (1–3 / 4–10 / 11–30 / mais de 30)
+Será necessário controle de permissões por perfil? (ex: diretoria vê tudo, gerente vê só sua área)
+O acesso será via navegador web, aplicativo mobile ou ambos?
+
+Relatórios
+
+Será necessário gerar relatórios exportáveis a partir do dashboard? (PDF, Excel, outro)
+Esses relatórios terão envio automático por e-mail em periodicidade definida? (diário, semanal, mensal)
+
+Inteligência Artificial
+
+Deseja recursos de IA integrados? (previsões/projeções, detecção de anomalias, resumos automáticos em texto, assistente de perguntas em linguagem natural, não preciso de IA)
+
+Integrações e automações
+
+O dashboard precisa se integrar com outros sistemas? (e-mail, WhatsApp, CRM, ERP, plataformas de anúncios, outro, nenhum)
+Precisa de alertas automáticos quando um indicador atingir determinado valor? (ex: vendas abaixo da meta, estoque crítico)
+Há outras automações desejadas? (atualização automática de planilhas, disparo de tarefas, sincronização entre sistemas)
+
+Manutenção e suporte
+
+Deseja um plano de manutenção e suporte contínuo após a entrega? (Sim / Não / Quero entender as opções)
+Precisará de treinamento para a equipe que vai usar o dashboard?
+
+Prazo e orçamento
+
+Há um prazo ideal para a entrega?
+Possui uma faixa de investimento em mente? (Até RX/RX / R
+X/RX–Y / R$Y–Z / Quero receber uma proposta / Prefiro não informar)
