@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simule seu Orçamento de Automação — ProdutiviDados</title>
+  <meta name="description" content="Responda algumas perguntas e receba uma proposta personalizada de automação de processos para sua empresa." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #001834;
+      --blue: #01488A;
+      --sky: #0495F0;
+      --white: #FFFFFF;
+      --gray: #f4f7fc;
+      --text: #1a2a3a;
+      --muted: #5a7a99;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(150deg, var(--navy) 0%, #01294d 60%, #01488A 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Navbar ── */
+    .orcamento-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(0, 0, 0, .2);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .orcamento-nav img { height: 36px; width: auto; display: block; }
+
+    .back-link {
+      color: rgba(255, 255, 255, .75);
+      font-size: .875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: white; }
+
+    /* ── Wizard Page ── */
+    .wizard-page {
+      min-height: calc(100vh - 66px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px 80px;
+    }
+
+    /* ── Wizard Card ── */
+    .wizard-card {
+      background: white;
+      border-radius: 20px;
+      padding: 44px 48px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, .3);
+    }
+
+    /* ── Progress ── */
+    .progress-wrapper { margin-bottom: 36px; }
+
+    .progress-track {
+      height: 6px;
+      background: var(--gray);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sky), #02b4ff);
+      border-radius: 99px;
+      transition: width .45s cubic-bezier(.4, 0, .2, 1);
+      width: 0%;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .progress-pct {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    /* ── Step Content ── */
+    .step-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .step-subtitle {
+      font-size: .93rem;
+      color: var(--muted);
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* ── Text Inputs ── */
+    .fields-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      font-size: .86rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .field-optional {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-left: 4px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #d1dde8;
+      border-radius: 10px;
+      font-family: 'Raleway', sans-serif;
+      font-size: .95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      background: white;
+    }
+
+    .text-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(4, 149, 240, .12);
+    }
+
+    .text-input::placeholder { color: #a0b4c8; }
+
+    /* ── Option Cards ── */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .option-card {
+      width: 100%;
+      background: white;
+      border: 2px solid #dde9f4;
+      border-radius: 10px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--text);
+      text-align: left;
+      transition: border-color .18s, background .18s;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .option-card:hover {
+      border-color: var(--sky);
+      background: rgba(4, 149, 240, .04);
+    }
+
+    .option-card.selected {
+      border-color: var(--sky);
+      background: rgba(4, 149, 240, .07);
+      color: var(--navy);
+    }
+
+    .option-text { flex: 1; }
+
+    .option-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #c8d8e8;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .18s;
+      font-size: .7rem;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .option-card[data-multi] .option-indicator {
+      border-radius: 5px;
+    }
+
+    .option-card.selected .option-indicator {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: white;
+    }
+
+    /* ── Field Groups ── */
+    .group-block { margin-bottom: 8px; }
+
+    .group-question {
+      font-weight: 700;
+      font-size: .93rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    .group-question:first-of-type { margin-top: 4px; }
+
+    .group-divider {
+      height: 1px;
+      background: var(--gray);
+      margin: 24px 0 0;
+    }
+
+    /* ── Navigation ── */
+    .wizard-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 40px;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      cursor: pointer;
+      border: none;
+      transition: all .22s;
+      text-decoration: none;
+      letter-spacing: .02em;
+      justify-content: center;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--sky);
+      color: white;
+      box-shadow: 0 4px 20px rgba(4, 149, 240, .35);
+    }
+
+    .btn-primary:hover { background: #0381d4; box-shadow: 0 6px 24px rgba(4, 149, 240, .45); }
+
+    .btn-primary:disabled {
+      background: #93b8d0;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 2px solid #d1dde8;
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, .3);
+    }
+
+    .btn-wa:hover { background: #1db954; box-shadow: 0 6px 24px rgba(37, 211, 102, .4); }
+
+    /* ── Outro field ── */
+    .outro-wrapper {
+      display: none;
+      margin-top: 10px;
+    }
+    .outro-wrapper.visible { display: block; }
+
+    /* ── Inline followup sections ── */
+    .followup-section {
+      display: none;
+    }
+    .followup-section.visible { display: block; }
+
+    .followup-section .group-question { margin-top: 20px; }
+
+    /* ── Error ── */
+    .step-error {
+      background: #fff5f5;
+      border: 1.5px solid #fc8181;
+      color: #c53030;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: .875rem;
+      font-weight: 600;
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* ── Success ── */
+    .success-screen {
+      text-align: center;
+      padding: 24px 0 8px;
+    }
+
+    .success-icon { font-size: 3.5rem; margin-bottom: 20px; }
+
+    .success-screen h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .success-screen p {
+      font-size: .98rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      .orcamento-nav { padding: 12px 20px; }
+      .wizard-page { padding: 20px 12px 60px; }
+      .wizard-card { padding: 28px 20px; border-radius: 16px; }
+      .step-title { font-size: 1.2rem; }
+      .wizard-nav { flex-direction: column-reverse; }
+      .btn { width: 100%; }
+      .btn-ghost { order: 2; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav class="orcamento-nav">
+    <a href="index.html">
+      <img src="Imagens/logo.png" alt="ProdutiviDados" />
+    </a>
+    <a href="index.html" class="back-link">← Voltar ao site</a>
+  </nav>
+
+  <!-- ══ WIZARD ══ -->
+  <main class="wizard-page">
+    <div class="wizard-card" id="wizardCard">
+
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span class="progress-label" id="progressLabel">Passo 1 de 15</span>
+          <span class="progress-pct" id="progressPct">7%</span>
+        </div>
+      </div>
+
+      <div id="stepContent"></div>
+
+      <div class="step-error" id="stepError"></div>
+
+      <div class="wizard-nav">
+        <button class="btn btn-ghost" id="btnBack" type="button">← Voltar</button>
+        <button class="btn btn-primary" id="btnNext" type="button">Próximo →</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const N8N_WEBHOOK_URL = 'https://n8n.produtividados.com/webhook/orcamento-automacao';
+
+    const answers = {};
+    let currentStepIndex = 0;
+
+    /* ─── Steps definition ─────────────────────────────────── */
+
+    const STEPS = [
+      {
+        id: 'contato',
+        title: 'Vamos começar! Conte um pouco sobre você.',
+        subtitle: 'Usaremos essas informações para enviar sua proposta personalizada.',
+        type: 'text-fields',
+        fields: [
+          { key: 'nome',    label: 'Seu nome completo',   inputType: 'text',  required: true,  placeholder: 'Ex: Maria Silva', autocomplete: 'name' },
+          { key: 'email',   label: 'E-mail profissional', inputType: 'email', required: true,  placeholder: 'maria@empresa.com', autocomplete: 'email' },
+          { key: 'empresa', label: 'Nome da empresa',     inputType: 'text',  required: false, placeholder: 'Ex: Distribuidora Norte Ltda', autocomplete: 'organization' }
+        ]
+      },
+      {
+        id: 'setor',
+        key: 'setor',
+        title: 'Qual é o segmento da sua empresa?',
+        type: 'single',
+        otherOption: 'Outro',
+        otherPlaceholder: 'Qual é o segmento?',
+        options: [
+          'Varejo / Comércio',
+          'Indústria / Manufatura',
+          'Saúde',
+          'Financeiro / Contabilidade',
+          'Serviços',
+          'Agronegócio',
+          'Outro'
+        ]
+      },
+      {
+        id: 'tipoAutomacao',
+        key: 'tipoAutomacao',
+        title: 'Que tipo de automação você precisa?',
+        subtitle: 'Pode selecionar mais de um.',
+        type: 'multi',
+        otherOption: 'Outro',
+        otherPlaceholder: 'Qual outro tipo de automação?',
+        options: [
+          'Envio automático de e-mails ou mensagens (WhatsApp, SMS)',
+          'Preenchimento ou geração de documentos e planilhas',
+          'Extração de dados de sites ou portais (web scraping)',
+          'Integração entre sistemas (ex: CRM → ERP, formulário → planilha)',
+          'Agendamento e disparo de tarefas recorrentes',
+          'Processamento de arquivos (PDFs, notas fiscais, relatórios)',
+          'Atendimento automatizado (chatbot, respostas automáticas)',
+          'Outro'
+        ]
+      },
+      {
+        id: 'processoAtual',
+        key: 'processoAtual',
+        title: 'Como esse processo é feito hoje?',
+        type: 'single',
+        options: [
+          'Totalmente manual (planilhas, cópia e cola, e-mail manual)',
+          'Parcialmente automatizado, mas com muitos passos manuais',
+          'Já tem alguma automação, mas precisa melhorar',
+          'Processo novo (ainda não existe)'
+        ]
+      },
+      {
+        id: 'qtdColaboradores',
+        key: 'qtdColaboradores',
+        title: 'Quantos colaboradores atuam nesse processo atualmente?',
+        type: 'single',
+        options: ['1', '2 a 3', '4 a 10', 'Mais de 10']
+      },
+      {
+        id: 'cargosColaboradores',
+        key: 'cargosColaboradores',
+        title: 'Quais são os cargos desses colaboradores?',
+        subtitle: 'Descreva brevemente os cargos ou funções envolvidas no processo.',
+        type: 'text-single',
+        placeholder: 'Ex: Assistente administrativo, analista financeiro...'
+      },
+      {
+        id: 'horasPorDia',
+        key: 'horasPorDia',
+        title: 'Quantas horas por dia, em média, cada colaborador destina a esse processo?',
+        type: 'single',
+        options: ['Menos de 1h', '1 a 2h', '3 a 4h', 'Mais de 4h']
+      },
+      {
+        id: 'volumeFrequencia',
+        title: 'Volume e frequência do processo',
+        type: 'groups',
+        groups: [
+          {
+            key: 'frequencia',
+            label: 'Com que frequência o processo ocorre?',
+            options: ['Várias vezes ao dia', 'Diária', 'Semanal', 'Mensal', 'Sob demanda']
+          },
+          {
+            key: 'volume',
+            label: 'Qual o volume estimado de registros ou itens por execução?',
+            options: ['Até 50', '51 a 500', '501 a 5.000', 'Mais de 5.000']
+          }
+        ]
+      },
+      {
+        id: 'sistemasEnvolvidos',
+        key: 'sistemasEnvolvidos',
+        title: 'Quais sistemas participam desse processo?',
+        subtitle: 'Selecione todos que se aplicam.',
+        type: 'multi',
+        otherOption: 'Outro',
+        otherPlaceholder: 'Qual outro sistema?',
+        options: [
+          'Planilhas Excel / Google Sheets',
+          'Sistema ERP ou CRM',
+          'E-mail (Gmail, Outlook...)',
+          'WhatsApp / Telegram',
+          'Site ou portal externo',
+          'Banco de dados próprio',
+          'APIs de terceiros',
+          'Nenhum — o processo é totalmente manual',
+          'Outro'
+        ],
+        followups: [
+          {
+            id: 'erp-crm-name',
+            trigger: ['Sistema ERP ou CRM'],
+            type: 'text',
+            key: 'sistemaCrmErp',
+            label: 'Qual sistema ERP/CRM você utiliza?',
+            placeholder: 'Ex: Totvs, SAP, Omie, Salesforce, Bitrix24...'
+          },
+          {
+            id: 'apis-name',
+            trigger: ['APIs de terceiros'],
+            type: 'text',
+            key: 'sistemasApis',
+            label: 'Quais APIs serão utilizadas?',
+            placeholder: 'Ex: Correios, Receita Federal, Mercado Livre...'
+          }
+        ]
+      },
+      {
+        id: 'gatilho',
+        key: 'gatilho',
+        title: 'O que deve disparar a automação?',
+        type: 'single',
+        options: [
+          'Um horário ou agendamento fixo (ex: todo dia às 8h)',
+          'Um evento em outro sistema (ex: novo pedido, novo cadastro)',
+          'Ação manual de um colaborador (ex: clicar em um botão)',
+          'Chegada de um arquivo ou e-mail',
+          'Ainda não sei definir'
+        ]
+      },
+      {
+        id: 'destinoResultados',
+        key: 'destinoResultados',
+        title: 'Onde devem chegar os resultados da automação?',
+        subtitle: 'Selecione todos que se aplicam.',
+        type: 'multi',
+        otherOption: 'Outro',
+        otherPlaceholder: 'Qual outro destino?',
+        options: [
+          'Planilha ou banco de dados atualizado',
+          'E-mail enviado automaticamente',
+          'WhatsApp ou SMS enviado automaticamente',
+          'Documento gerado (PDF, Word, Excel)',
+          'Painel / dashboard atualizado',
+          'Notificação interna (Slack, Teams, etc.)',
+          'Outro'
+        ]
+      },
+      {
+        id: 'infraestrutura',
+        title: 'Infraestrutura e acesso',
+        type: 'groups',
+        groups: [
+          {
+            key: 'acessoSistemas',
+            label: 'A ProdutiviDados terá acesso às credenciais e sistemas necessários sem maiores dificuldades?',
+            options: ['Sim', 'Não', 'Ainda não sei']
+          },
+          {
+            key: 'ondeRodar',
+            label: 'Onde prefere que a automação rode?',
+            options: ['Servidor da ProdutiviDados (nuvem)', 'Servidor próprio da empresa', 'Sem preferência']
+          }
+        ]
+      },
+      {
+        id: 'ia',
+        key: 'ia',
+        title: 'Deseja recursos de Inteligência Artificial na automação?',
+        subtitle: 'Selecione todos que interessam.',
+        type: 'multi',
+        options: [
+          'Leitura e interpretação de documentos (PDFs, notas fiscais, contratos)',
+          'Classificação automática de e-mails ou mensagens',
+          'Geração de textos personalizados (respostas, relatórios)',
+          'Tomada de decisão baseada em regras inteligentes',
+          'Não preciso de IA por enquanto'
+        ]
+      },
+      {
+        id: 'manutencao',
+        title: 'Manutenção e suporte',
+        type: 'groups',
+        groups: [
+          {
+            key: 'suporte',
+            label: 'Deseja um plano de suporte contínuo após a entrega?',
+            options: ['Sim', 'Não']
+          },
+          {
+            key: 'frequenciaMudancas',
+            label: 'A automação precisará ser alterada com frequência?',
+            options: ['Sim, mudanças frequentes', 'Não, o processo é estável', 'Não sei']
+          }
+        ]
+      },
+      {
+        id: 'prazoOrcamento',
+        title: 'Prazo e investimento',
+        subtitle: 'Últimas perguntas! Isso nos ajuda a montar a proposta ideal para você.',
+        type: 'groups',
+        groups: [
+          {
+            key: 'prazo',
+            label: 'Qual o prazo ideal para entrega do projeto?',
+            options: ['Urgente (até 2 semanas)', 'Até 1 mês', '1 a 3 meses', 'Sem prazo definido']
+          },
+          {
+            key: 'orcamento',
+            label: 'Possui uma faixa de investimento em mente?',
+            options: [
+              'Até R$ 1.500',
+              'R$ 1.500 a R$ 5.000',
+              'R$ 5.000 a R$ 15.000',
+              'Acima de R$ 15.000',
+              'Quero receber uma proposta',
+              'Prefiro não informar'
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ─── Helpers ──────────────────────────────────────────── */
+
+    function getVisibleSteps() {
+      return STEPS.filter(s => !s.condition || s.condition(answers));
+    }
+
+    function getCurrentStep() {
+      return getVisibleSteps()[currentStepIndex];
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /* ─── Render ───────────────────────────────────────────── */
+
+    function renderStep() {
+      const step = getCurrentStep();
+      const visible = getVisibleSteps();
+      const total = visible.length;
+      const num = currentStepIndex + 1;
+      const pct = Math.round((num / total) * 100);
+      const isFirst = currentStepIndex === 0;
+      const isLast = currentStepIndex === total - 1;
+
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `Passo ${num} de ${total}`;
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('btnBack').style.visibility = isFirst ? 'hidden' : 'visible';
+      document.getElementById('btnNext').textContent = isLast ? 'Enviar minha proposta →' : 'Próximo →';
+      document.getElementById('stepError').style.display = 'none';
+
+      let html = `<h2 class="step-title">${esc(step.title)}</h2>`;
+      if (step.subtitle) html += `<p class="step-subtitle">${esc(step.subtitle)}</p>`;
+
+      switch (step.type) {
+        case 'text-fields': html += renderTextFields(step); break;
+        case 'single':      html += renderOptions(step.key, step.options, false, step.otherOption, step.otherPlaceholder); break;
+        case 'multi':
+          html += renderOptions(step.key, step.options, true, step.otherOption, step.otherPlaceholder);
+          if (step.followups) html += renderFollowupSections(step);
+          break;
+        case 'groups':      html += renderGroups(step); break;
+        case 'text-single': html += renderTextSingle(step); break;
+      }
+
+      document.getElementById('stepContent').innerHTML = html;
+
+      const firstInput = document.querySelector('#stepContent .text-input');
+      if (firstInput) setTimeout(() => firstInput.focus(), 60);
+    }
+
+    function renderTextFields(step) {
+      return `<div class="fields-stack">${step.fields.map(f => `
+        <div class="form-field">
+          <label for="field-${f.key}">
+            ${esc(f.label)}
+            ${!f.required ? '<span class="field-optional">(opcional)</span>' : ''}
+          </label>
+          <input
+            type="${f.inputType}"
+            id="field-${f.key}"
+            class="text-input"
+            data-key="${f.key}"
+            placeholder="${esc(f.placeholder)}"
+            value="${esc(answers[f.key] || '')}"
+            autocomplete="${f.autocomplete}"
+          />
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderOptions(key, options, isMulti, otherOption, otherPlaceholder) {
+      const sel = isMulti ? (answers[key] || []) : null;
+      let html = `<div class="options-list">${options.map(opt => {
+        const active = isMulti ? sel.includes(opt) : answers[key] === opt;
+        return `<button
+          class="option-card${active ? ' selected' : ''}"
+          data-key="${esc(key)}"
+          data-value="${esc(opt)}"
+          ${isMulti ? 'data-multi="true"' : ''}
+          type="button"
+        ><span class="option-text">${esc(opt)}</span><span class="option-indicator">${active ? '✓' : ''}</span></button>`;
+      }).join('')}</div>`;
+
+      if (otherOption) {
+        const isOtherActive = isMulti
+          ? (answers[key] || []).includes(otherOption)
+          : answers[key] === otherOption;
+        html += `<div class="outro-wrapper${isOtherActive ? ' visible' : ''}" data-outro-for="${esc(key)}">
+          <input
+            type="text"
+            class="text-input"
+            data-key="${esc(key)}_outro"
+            placeholder="${esc(otherPlaceholder || 'Por favor, especifique...')}"
+            value="${esc(answers[key + '_outro'] || '')}"
+          />
+        </div>`;
+      }
+
+      return html;
+    }
+
+    function renderGroups(step) {
+      return step.groups.map((g, i) => `
+        ${i > 0 ? '<div class="group-divider"></div>' : ''}
+        <div class="group-block">
+          <div class="group-question">${esc(g.label)}</div>
+          ${renderOptions(g.key, g.options, false)}
+        </div>
+      `).join('');
+    }
+
+    function renderTextSingle(step) {
+      return `<div class="fields-stack"><div class="form-field">
+        <input
+          type="text"
+          class="text-input"
+          data-key="${step.key}"
+          placeholder="${esc(step.placeholder || '')}"
+          value="${esc(answers[step.key] || '')}"
+          autocomplete="off"
+        />
+      </div></div>`;
+    }
+
+    function renderFollowupSections(step) {
+      const selected = answers[step.key] || [];
+      return step.followups.map(f => {
+        const triggered = f.trigger.some(t => selected.includes(t));
+        let inner = `<div class="group-divider"></div><div class="group-question">${esc(f.label)}</div>`;
+        if (f.type === 'text') {
+          inner += `<input type="text" class="text-input" data-key="${esc(f.key)}" placeholder="${esc(f.placeholder || '')}" value="${esc(answers[f.key] || '')}" />`;
+        } else if (f.type === 'single') {
+          inner += renderOptions(f.key, f.options, false);
+        }
+        return `<div class="followup-section${triggered ? ' visible' : ''}" data-followup="${f.id}">${inner}</div>`;
+      }).join('');
+    }
+
+    /* ─── Event handling ───────────────────────────────────── */
+
+    const content = document.getElementById('stepContent');
+
+    content.addEventListener('click', function (e) {
+      const btn = e.target.closest('.option-card');
+      if (!btn) return;
+
+      const key = btn.dataset.key;
+      const value = btn.dataset.value;
+      const isMulti = btn.hasAttribute('data-multi');
+
+      if (isMulti) {
+        if (!answers[key]) answers[key] = [];
+        const idx = answers[key].indexOf(value);
+        if (idx >= 0) {
+          answers[key].splice(idx, 1);
+          btn.classList.remove('selected');
+          btn.querySelector('.option-indicator').textContent = '';
+        } else {
+          answers[key].push(value);
+          btn.classList.add('selected');
+          btn.querySelector('.option-indicator').textContent = '✓';
+        }
+      } else {
+        answers[key] = value;
+        content.querySelectorAll(`.option-card[data-key="${key}"]`).forEach(b => {
+          b.classList.remove('selected');
+          b.querySelector('.option-indicator').textContent = '';
+        });
+        btn.classList.add('selected');
+        btn.querySelector('.option-indicator').textContent = '✓';
+      }
+
+      // Show/hide "Outro" text input
+      const outroWrapper = content.querySelector(`[data-outro-for="${key}"]`);
+      if (outroWrapper) {
+        const step = getCurrentStep();
+        const otherOpt = step.otherOption;
+        if (otherOpt) {
+          const active = isMulti
+            ? (answers[key] || []).includes(otherOpt)
+            : answers[key] === otherOpt;
+          outroWrapper.classList.toggle('visible', active);
+          if (active) setTimeout(() => outroWrapper.querySelector('input').focus(), 60);
+          if (!active) {
+            answers[key + '_outro'] = '';
+            outroWrapper.querySelector('input').value = '';
+          }
+        }
+      }
+
+      // Show/hide followup sections
+      const step = getCurrentStep();
+      if (step.followups && key === step.key) {
+        updateFollowups(step);
+      }
+    });
+
+    content.addEventListener('input', function (e) {
+      if (e.target.dataset.key) {
+        answers[e.target.dataset.key] = e.target.value;
+      }
+    });
+
+    function updateFollowups(step) {
+      const selected = answers[step.key] || [];
+      step.followups.forEach(f => {
+        const triggered = f.trigger.some(t => selected.includes(t));
+        const section = content.querySelector(`[data-followup="${f.id}"]`);
+        if (!section) return;
+        section.classList.toggle('visible', triggered);
+        if (!triggered) {
+          if (f.type === 'text') {
+            answers[f.key] = '';
+            const inp = section.querySelector('input');
+            if (inp) inp.value = '';
+          } else if (f.type === 'single') {
+            delete answers[f.key];
+            section.querySelectorAll('.option-card').forEach(b => {
+              b.classList.remove('selected');
+              b.querySelector('.option-indicator').textContent = '';
+            });
+          }
+        }
+      });
+    }
+
+    /* ─── Validation ───────────────────────────────────────── */
+
+    function validateStep() {
+      const step = getCurrentStep();
+      switch (step.type) {
+        case 'text-fields':
+          return step.fields.filter(f => f.required).every(f => (answers[f.key] || '').trim() !== '');
+        case 'single':
+          return !!answers[step.key];
+        case 'multi': {
+          if (!Array.isArray(answers[step.key]) || answers[step.key].length === 0) return false;
+          if (step.followups) {
+            for (const f of step.followups) {
+              const triggered = f.trigger.some(t => (answers[step.key] || []).includes(t));
+              if (!triggered) continue;
+              if (f.type === 'text' && !(answers[f.key] || '').trim()) return false;
+              if (f.type === 'single' && !answers[f.key]) return false;
+            }
+          }
+          return true;
+        }
+        case 'groups':
+          return step.groups.every(g => !!answers[g.key]);
+        case 'text-single':
+          return (answers[step.key] || '').trim() !== '';
+        default:
+          return true;
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('stepError');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    /* ─── Navigation ───────────────────────────────────────── */
+
+    document.getElementById('btnNext').addEventListener('click', nextStep);
+    document.getElementById('btnBack').addEventListener('click', prevStep);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        const t = getCurrentStep().type;
+        if (t === 'text-fields' || t === 'text-single') {
+          e.preventDefault();
+          nextStep();
+        }
+      }
+    });
+
+    function nextStep() {
+      if (!validateStep()) {
+        const step = getCurrentStep();
+        let msg = 'Por favor, responda a pergunta antes de continuar.';
+        if (step.followups) {
+          const sel = answers[step.key] || [];
+          for (const f of step.followups) {
+            if (f.trigger.some(t => sel.includes(t))) {
+              if (f.type === 'text' && !(answers[f.key] || '').trim())
+                msg = `Por favor, informe: ${f.label.toLowerCase().replace('?', '').trim()}.`;
+              if (f.type === 'single' && !answers[f.key])
+                msg = 'Por favor, responda todas as perguntas exibidas.';
+              break;
+            }
+          }
+        }
+        showError(msg);
+        return;
+      }
+      const total = getVisibleSteps().length;
+      if (currentStepIndex === total - 1) {
+        submitForm();
+        return;
+      }
+      currentStepIndex++;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep() {
+      if (currentStepIndex > 0) {
+        currentStepIndex--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* ─── Submission ───────────────────────────────────────── */
+
+    async function submitForm() {
+      const btn = document.getElementById('btnNext');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      try {
+        await fetch(N8N_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(answers)
+        });
+      } catch (err) {
+        console.error('Erro ao enviar formulário:', err);
+      }
+
+      showSuccess();
+    }
+
+    function showSuccess() {
+      const waText = encodeURIComponent('Olá! Acabei de preencher o formulário de orçamento de automação no site.');
+      document.getElementById('wizardCard').innerHTML = `
+        <div class="success-screen">
+          <div class="success-icon">⚡</div>
+          <h2>Proposta solicitada com sucesso!</h2>
+          <p>
+            Recebemos o perfil da sua automação e já estamos analisando.<br />
+            Nossa equipe entrará em contato em até <strong>1 dia útil</strong>.
+          </p>
+          <div class="success-actions">
+            <a href="index.html" class="btn btn-primary">← Voltar ao site</a>
+            <a href="https://wa.me/5587981425843?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa">
+              💬 Falar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── Init ─────────────────────────────────────────────── */
+    renderStep();
+  </script>
+
+</body>
+</html>
