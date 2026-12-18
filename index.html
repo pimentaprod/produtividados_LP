@@ -273,6 +273,12 @@
         gap: 0;
         transition: right .35s ease;
         box-shadow: -4px 0 30px rgba(0, 0, 0, .4);
+        z-index: 1000; /* acima do fundo escuro (.nav-overlay, z-index 999) */
+      }
+
+      .nav-toggle {
+        position: relative;
+        z-index: 1001;
       }
 
       .nav-menu.open {
@@ -774,6 +780,66 @@
 
     @media (max-width: 560px) {
       .servicos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ════════════════════
+       PRODUTOS
+    ════════════════════ */
+    #produtos {
+      padding: 96px 0;
+      background: var(--white);
+    }
+
+    .produtos-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+
+    .produtos-header .section-sub {
+      margin: 0 auto;
+    }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .produto-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .produto-card p {
+      text-align: left;
+      flex-grow: 1;
+    }
+
+    .produto-card .tech-badges {
+      margin-bottom: 22px;
+    }
+
+    .produto-card .btn {
+      align-self: flex-start;
+      font-size: .875rem;
+      padding: 11px 22px;
+    }
+
+    @media (max-width: 1024px) {
+      .produtos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      #produtos {
+        padding: 72px 0;
+      }
+
+      .produtos-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1594,6 +1660,7 @@
         <ul class="nav-links">
           <li><a href="#inicio" class="nav-link">Início</a></li>
           <li><a href="#servicos" class="nav-link">Serviços</a></li>
+          <li><a href="#produtos" class="nav-link">Produtos</a></li>
           <li><a href="#sobre" class="nav-link">Sobre</a></li>
           <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
           <li><a href="#blog" class="nav-link">Blog</a></li>
@@ -1827,6 +1894,62 @@
           <a href="orcamento-dashboard.html" class="btn btn-primary" style="margin-top:20px;font-size:.875rem;padding:11px 22px;">
             Simular orçamento →
           </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PRODUTOS ══ -->
+  <section id="produtos">
+    <div class="container">
+      <div class="produtos-header fade-in">
+        <span class="section-tag">Nossos Produtos</span>
+        <h2 class="section-title">Soluções que já <span>funcionam</span> na prática</h2>
+        <p class="section-sub">Sistemas e automações que a ProdutiviDados desenvolveu para resolver problemas reais de clientes.</p>
+      </div>
+
+      <div class="produtos-grid">
+
+        <div class="servico-card produto-card fade-in">
+          <div class="servico-header">
+            <div class="servico-icon" aria-hidden="true">🍔</div>
+            <h3>Sistema de Gestão da Taverna Burguer</h3>
+          </div>
+          <p>Sistema web completo para hamburgueria, usado no celular, tablet ou computador. Reúne cardápio e pedidos de balcão, WhatsApp e delivery em um painel em tempo real, com comanda impressa automaticamente, caixa por turno, controle de fiado, estoque com alertas e relatórios de vendas.</p>
+          <div class="tech-badges">
+            <span class="tech-badge">Sistema web</span>
+            <span class="tech-badge">Gestão</span>
+            <span class="tech-badge">Tempo real</span>
+          </div>
+          <a href="#formulario-contato" class="btn btn-primary">Quero algo assim</a>
+        </div>
+
+        <div class="servico-card produto-card fade-in">
+          <div class="servico-header">
+            <div class="servico-icon" aria-hidden="true">⛽</div>
+            <h3>CombusTrack</h3>
+          </div>
+          <p>Plataforma para prefeituras controlarem o abastecimento da frota: autorização de abastecimentos, registro por veículo e avisos por WhatsApp.</p>
+          <div class="tech-badges">
+            <span class="tech-badge">Sistema web</span>
+            <span class="tech-badge">Setor público</span>
+            <span class="tech-badge">WhatsApp</span>
+          </div>
+          <a href="#formulario-contato" class="btn btn-primary">Quero algo assim</a>
+        </div>
+
+        <div class="servico-card produto-card fade-in">
+          <div class="servico-header">
+            <div class="servico-icon" aria-hidden="true">🤖</div>
+            <h3>Automação da AMAX</h3>
+          </div>
+          <p>Nessa solução, o gestor do clube de poker envia prints do aplicativo e a automação faz todo o registro e a apuração das mesas, com leitura das imagens por IA, sem digitação manual.</p>
+          <div class="tech-badges">
+            <span class="tech-badge">Automação</span>
+            <span class="tech-badge">IA</span>
+          </div>
+          <a href="#formulario-contato" class="btn btn-primary">Quero algo assim</a>
         </div>
 
       </div>
@@ -2176,6 +2299,7 @@
           <ul>
             <li><a href="#inicio">Início</a></li>
             <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#produtos">Produtos</a></li>
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#depoimentos">Depoimentos</a></li>
             <li><a href="#blog">Blog</a></li>
